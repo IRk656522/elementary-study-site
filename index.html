@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小學各科學習站</title>
+<meta name="claude:search" content="小學各科學習站：自然、社會、台語、國小英語、健康，照國語生字本的樣子，選科目和年級，每個單元有重點卡（讀）、翻卡練習（練）、小測驗集星星（玩）。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2f6f6a,#143633);--paper:light-dark(#fffaf0,#2a2722);--paper2:light-dark(#f6eedd,#24211c);--ink:light-dark(#2b2a33,#f2ece0);--soft:light-dark(#6b6670,#b8b0a2);--line:light-dark(#e6dcc6,#3f392f);--red:#ff6b6b;--sun:#ffc94a;--sky:#5bb6e8;--leaf:#4cc38a;--kai:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Huninn,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px);background-size:14px 14px}
+</style></head><body>
+<header>
+<div style="max-width:1100px;margin:0 auto;padding:28px 16px 6px;color:#fffaf0;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+<div style="font-size:64px;line-height:1">🎒</div>
+<div><h1 style="font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0;font-weight:400">小學各科學習站</h1><p style="margin:4px 0 0;opacity:.85">選科目和年級，每個單元都可以讀、練、玩</p></div>
+<a href="https://claude.ai/artifact/KpaVeSniPkrrgk1BrSvJmj" style="color:#fffaf0;opacity:.85;font-size:15px;margin-inline-start:auto">← 回教學小書</a>
+</div>
+</header>
+
+<style>
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+main{max-width:1100px;margin:14px auto 36px;padding:0 16px}
+.sheet{background:var(--paper);border-radius:20px;padding:22px clamp(14px,3vw,30px) 28px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-bottom:18px}
+.sub{border:2px solid var(--line);background:var(--paper2);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:120px}
+.sub .ic{font-size:40px;line-height:1.1}
+.sub b{font-weight:400;font-size:21px}
+.sub small{color:var(--soft);font-size:13px}
+.sub[aria-pressed=true]{border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+.pick{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:18px}
+.pick>span{color:var(--soft);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;min-width:48px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper2)}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 #d94f4f}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.les{text-align:start;border:2px solid var(--line);background:var(--paper2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.les:hover{border-color:var(--sky)}
+.les small{color:var(--soft);font-size:14px}
+.les b{font-weight:400;font-size:20px;line-height:1.25}
+.les .pv{font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stars{color:var(--sun);font-size:15px;letter-spacing:1px}
+.note{background:var(--paper2);border-radius:14px;padding:12px 16px;color:var(--soft);font-size:15px;margin:14px 0 0}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.back{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper2)}
+h2{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:6px 0 4px;font-weight:400}
+.sm{color:var(--soft);margin:0 0 14px;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:18px}
+.tabs button{min-height:44px;padding:6px 18px;border-radius:12px;border:0;background:var(--paper2);font-size:17px}
+.tabs button[aria-selected=true]{background:var(--sky);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.card{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 14px;text-align:start;display:flex;flex-direction:column;gap:4px}
+.card:hover{border-color:var(--red)}
+.card .em{font-size:30px;line-height:1.2}
+.card b{font-weight:400;font-size:22px;font-family:var(--kai)}
+.card .z{font-size:14px;color:var(--sky)}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.flip{max-width:520px;margin:0 auto;text-align:center}
+.fc{width:100%;min-height:240px;border:3px solid var(--line);border-radius:22px;background:var(--paper2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px}
+.fc .em{font-size:52px;line-height:1}
+.fc b{font-weight:400;font-family:var(--kai);font-size:40px;line-height:1.2}
+.fc .z{color:var(--sky);font-size:18px}
+.fc p{margin:0;font-size:19px}
+.fc .hint{color:var(--soft);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;justify-content:center}
+.btn{min-height:46px;padding:8px 20px;border-radius:999px;border:0;background:var(--red);color:#fff;box-shadow:0 3px 0 #d94f4f}
+.btn.alt{background:var(--paper2);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn.ok{background:var(--leaf);box-shadow:0 3px 0 #33a06d}
+.qprog{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.qprog i{width:22px;height:8px;border-radius:9px;background:var(--line)}
+.qprog i.ok{background:var(--leaf)}.qprog i.no{background:var(--red)}.qprog i.now{background:var(--sky)}
+.qq{font-size:22px;margin:10px 0 18px;min-height:60px}
+.qq .em{font-size:44px;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts button{min-height:72px;font-size:20px;border:2px solid var(--line);border-radius:18px;background:var(--paper2);padding:8px}
+.opts button.ok{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.opts button.no{background:var(--red);color:#fff;border-color:var(--red)}
+.big{font-size:22px;margin:10px 0}
+.load{padding:40px 0;text-align:center;color:var(--soft)}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main><div class="sheet" id="app"><div class="load">載入中…</div></div></main>
+
+<style>footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:#fffaf0;opacity:.78;font-size:13px}</style>
+<footer>單元依 108 課綱國小常見主題整理，和你的課本單元名稱、順序可能不同，內容以課本為準。台語用字和台羅拼音參考教育部《臺灣台語常用詞辭典》用字原則。數學、國語、英檢單字請回教學小書。</footer>
+
+<script>
+{
+/* 資料：每張卡 [名詞, 說明, 圖示, 拼音(台語用)] */
+const S=[
+{id:'sci',name:'自然科學',ic:'🔬',hint:'3–6 年級',mode:'d2t',levels:[
+ {g:'三年級',units:[
+  {t:'植物的身體',c:[['根','長在土裡，吸收水分和養分，也讓植物站穩','🌱'],['莖','支撐植物，把水分和養分運送到各部位','🎋'],['葉','大多是綠色，能利用陽光製造養分','🍃'],['花','許多植物用來繁殖的部位，會吸引昆蟲幫忙傳粉','🌸'],['果實','由花發育而成，裡面常包著種子','🍎'],['種子','埋到土裡，在適合的環境會發芽長成新植物','🫘']]},
+  {t:'磁鐵',c:[['磁力','磁鐵吸住或推開東西的力量','🧲'],['N 極和 S 極','磁鐵兩端吸力最強的地方','🔴'],['同極相斥','兩塊磁鐵相同的極靠近會互相推開','↔️'],['異極相吸','兩塊磁鐵不同的極靠近會互相吸住','🤝'],['鐵製品','迴紋針、鐵釘這類東西會被磁鐵吸住','📎'],['指北針','裡面的磁針會指向南北方向，可以用來辨別方位','🧭']]},
+  {t:'天氣觀察',c:[['溫度計','用來測量氣溫高低的工具','🌡️'],['氣溫','空氣的冷熱程度，單位常用攝氏度','☀️'],['雨量','一段時間內下雨的多少，可以用雨量筒測量','🌧️'],['風向','風吹來的方向，可以看風向袋或風向計','🎐'],['雲量','天空被雲遮住的多少，可以判斷晴天或陰天','☁️'],['氣象報告','電視或網路上告訴大家明天天氣的資訊','📺']]}
+ ]},
+ {g:'四年級',units:[
+  {t:'月亮的變化',c:[['月相','我們看到月亮亮面形狀的變化','🌓'],['新月','農曆初一左右，幾乎看不到月亮','🌑'],['上弦月','農曆初七、初八左右，右半邊亮','🌓'],['滿月','農曆十五左右，月亮是圓的','🌕'],['下弦月','農曆二十二、二十三左右，左半邊亮','🌗'],['反射陽光','月亮本身不會發光，我們看到的是它反射的光','🔦']]},
+  {t:'水生生物',c:[['鰓','魚用來在水中呼吸的器官','🐟'],['鰭','魚用來游泳和保持平衡的部位','🐠'],['浮葉植物','葉子浮在水面，根長在水底泥土裡，例如睡蓮','🪷'],['漂浮植物','整株浮在水面，根不固定在泥土，例如布袋蓮','🌿'],['沉水植物','整株長在水面下，例如水蘊草','🌊'],['水族箱','可以飼養水生生物、方便觀察的容器','🐡']]},
+  {t:'電路',c:[['電池','提供電力，有正極和負極','🔋'],['燈泡','電流通過時會發光','💡'],['通路','電流能從電池出發再回到電池，燈泡會亮','✅'],['斷路','電路有地方斷開，電流不能流通','❌'],['導體','容易讓電通過的材料，例如銅、鐵','🔩'],['絕緣體','不容易讓電通過的材料，例如塑膠、木頭、橡皮','🧤']]}
+ ]},
+ {g:'五年級',units:[
+  {t:'光的性質',c:[['直線前進','光在同一種物質裡會沿直線走，所以會有影子','➡️'],['反射','光碰到鏡子等表面會改變方向彈回來','🪞'],['折射','光從空氣進入水中時會偏折，筷子看起來像折斷','🥢'],['色散','白光經過三稜鏡會分出多種顏色','🌈'],['凸透鏡','中間厚、邊緣薄的透鏡，可以放大或聚光','🔍'],['影子','光被不透明的東西擋住形成的暗區','👤']]},
+  {t:'水溶液',c:[['溶解','物質在水中散開，看不見顆粒，例如糖溶在水裡','🥤'],['酸性','能讓藍色石蕊試紙變紅，例如醋、檸檬汁','🍋'],['鹼性','能讓紅色石蕊試紙變藍，例如小蘇打水、肥皂水','🧼'],['中性','不會讓石蕊試紙變色，例如糖水、食鹽水','💧'],['石蕊試紙','用來分辨酸鹼的試紙','📄'],['飽和','水中再也溶不下更多物質的狀態','🧂']]},
+  {t:'動物的生存',c:[['保護色','身體顏色和環境很像，不容易被發現','🦎'],['警戒色','鮮豔的顏色提醒敵人自己有毒或不好吃','🐸'],['擬態','外形長得像別的東西，例如竹節蟲像樹枝','🪵'],['冬眠','冬天食物少時，降低活動來度過寒冷','🐻'],['遷徙','動物為了食物或繁殖，季節性地移動到遠方','🦢'],['食物鏈','生物之間「誰吃誰」連成的關係','🔗']]}
+ ]},
+ {g:'六年級',units:[
+  {t:'熱的傳播',c:[['傳導','熱經由物體直接接觸傳過去，例如湯匙放在熱湯裡會變燙','🥄'],['對流','液體或氣體受熱上升、冷的下降，形成流動','♨️'],['輻射','熱不必經過物質，直接傳出去，例如晒太陽會覺得暖','☀️'],['熱脹冷縮','物體受熱體積變大，冷卻體積變小','🎈'],['保溫','減少熱散失的方法，例如保溫瓶','🧴'],['溫度','物體冷熱的程度','🌡️']]},
+  {t:'簡單機械',c:[['槓桿','用支點撐起一根棒子來移動重物的工具','⚖️'],['支點','槓桿轉動時固定不動的那一點','🔺'],['滑輪','有凹槽的輪子，用繩子繞過來提起重物','🏗️'],['輪軸','大輪和小軸連在一起轉動，例如門把、方向盤','🛞'],['齒輪','有齒的輪子互相咬合，用來傳遞轉動','⚙️'],['省力','用比較小的力就能移動重物','💪']]},
+  {t:'生物與環境',c:[['生態系','一個地區的生物和環境互相影響形成的系統','🌳'],['生產者','能自己製造養分的生物，例如綠色植物','🌿'],['消費者','要吃其他生物才能生存的生物，例如動物','🐇'],['分解者','把死掉的生物分解回土裡的生物，例如細菌、真菌','🍄'],['外來種','原本不住在這裡，被帶進來的生物','🐌'],['環境保護','減少汙染、愛護自然的行動','♻️']]}
+ ]}
+]},
+{id:'soc',name:'社會',ic:'🌏',hint:'3–6 年級',mode:'d2t',levels:[
+ {g:'三年級',units:[
+  {t:'家庭生活',c:[['家人','和我們住在一起、互相照顧的人','👨‍👩‍👧'],['家事分工','家人一起分擔掃地、洗碗等工作','🧹'],['家規','家裡大家約定好要遵守的規則','📋'],['族譜','記錄一個家族歷代成員的資料','🌳'],['溝通','用說話、傾聽來表達想法、解決問題','💬'],['家庭型態','家庭的樣子有很多種，例如小家庭、大家庭、單親家庭','🏠']]},
+  {t:'學校生活',c:[['班級公約','全班一起討論訂出的規則','📜'],['班級幹部','幫忙班上做事的同學，例如班長、衛生股長','🙋'],['自治市','學生選出代表來管理學校的活動','🗳️'],['校園安全','注意危險的地方、遵守規定，保護自己','🦺'],['學習資源','圖書館、電腦教室等幫助學習的地方','📚'],['友善校園','大家互相尊重、不霸凌','🤗']]},
+  {t:'居住的地方',c:[['社區','住在附近的人一起生活的地方','🏘️'],['公共設施','大家都可以使用的設施，例如公園、圖書館','🛝'],['里長','里民選出來，幫忙處理社區事務的人','🧑‍💼'],['社區活動','社區裡的人一起參加的活動，例如掃街、市集','🎪'],['地圖','用符號和縮小比例畫出地方的圖','🗺️'],['方位','東、南、西、北等方向','🧭']]}
+ ]},
+ {g:'四年級',units:[
+  {t:'家鄉的地形',c:[['平原','地勢低、又大又平的地方，適合種田','🌾'],['山地','地勢很高、坡很陡的地方','⛰️'],['丘陵','比山地低、有起伏的小山','🏞️'],['盆地','四周比較高、中間比較低的地形','🥣'],['臺地','比四周高、頂部平坦的地形','🟫'],['河流','從高處往低處流的水道，提供用水','🏞️']]},
+  {t:'家鄉的產業',c:[['農業','種植作物、養殖家畜的工作','🚜'],['漁業','捕魚或養殖魚蝦的工作','🎣'],['工業','用機器把原料做成產品的工作','🏭'],['服務業','提供服務的工作，例如商店、醫院、銀行','🏪'],['特產','某個地方特別有名的產品','🍵'],['觀光','吸引外地人來旅遊參觀','📸']]},
+  {t:'地方自治',c:[['地方自治','住在地方的人選出代表，管理自己地方的事','🏛️'],['縣市長','縣市政府的首長，由人民選出','🧑‍⚖️'],['議員','代表人民監督縣市政府的人','🎤'],['選舉','人民投票選出代表','🗳️'],['公所','鄉鎮市區辦理戶籍、地方事務的機關','🏢'],['納稅','人民依法繳交稅金，用來建設公共設施','💰']]}
+ ]},
+ {g:'五年級',units:[
+  {t:'臺灣的位置與地形',c:[['臺灣海峽','臺灣和中國大陸之間的海','🌊'],['太平洋','臺灣東邊的大海，世界最大的海洋','🌏'],['中央山脈','縱貫臺灣中間、被稱為臺灣屋脊的山脈','🏔️'],['玉山','臺灣最高的山，約 3952 公尺','⛰️'],['濁水溪','臺灣最長的河流','🏞️'],['北回歸線','經過嘉義、花蓮的一條緯線','📍']]},
+  {t:'史前與原住民族',c:[['史前時代','還沒有文字記錄的時代','🦴'],['考古','研究古人留下的器物和遺址','⛏️'],['十三行遺址','在新北八里，史前人會煉鐵的遺址','🏺'],['卑南遺址','在臺東，出土很多石板棺的史前遺址','🪨'],['原住民族','最早住在臺灣的族群，目前政府認定 16 族','🪶'],['豐年祭','阿美族慶祝收穫、感謝祖靈的祭典','🎉']]},
+  {t:'臺灣的歷史',c:[['荷蘭時期','荷蘭人在臺南建立熱蘭遮城統治臺灣南部','⛵'],['鄭成功','1662 年趕走荷蘭人的明朝將領','⚔️'],['清領時期','清朝統治臺灣的兩百多年','🏯'],['劉銘傳','清朝臺灣首任巡撫，建鐵路、辦電報','🚂'],['日治時期','1895 到 1945 年日本統治臺灣','🗾'],['八田與一','日治時期設計嘉南大圳和烏山頭水庫的工程師','💧']]}
+ ]},
+ {g:'六年級',units:[
+  {t:'人權與法律',c:[['人權','每個人生來就應該享有的基本權利','🙌'],['憲法','國家最重要的法律，規定人民權利和政府組織','📕'],['權利','法律保障我們可以做的事，例如受教育','✋'],['義務','法律規定人民應該做的事，例如納稅','📝'],['法院','依法律判斷是非、處理糾紛的機關','⚖️'],['兒童權利','保護兒童生存、受保護、發展和參與的權利','🧒']]},
+  {t:'經濟生活',c:[['生產','製造商品或提供服務','🏭'],['消費','花錢購買商品或服務','🛒'],['儲蓄','把錢存起來，留給以後使用','🐷'],['需要','生活中一定要有的東西，例如食物','🍚'],['想要','不是必需、但希望擁有的東西，例如新玩具','🧸'],['預算','事先計畫好要怎麼花錢','📊']]},
+  {t:'世界與地球村',c:[['地球村','交通和網路讓世界各地聯繫緊密，像一個村子','🌐'],['全球化','各國的商品、文化、資訊互相流通','✈️'],['文化差異','不同地方的人有不同的生活方式和習俗','🎎'],['國際組織','多個國家一起合作的組織，例如世界衛生組織','🏳️'],['氣候變遷','地球氣候長期改變，例如全球暖化','🌡️'],['永續發展','滿足現在需要，又不傷害後代的需要','♻️']]}
+ ]}
+]},
+{id:'tw',name:'台語',ic:'🗣️',hint:'本土語文・1–6 年級',mode:'d2t',levels:[
+ {g:'生活語詞',units:[
+  {t:'打招呼',c:[['你好','華語：你好','👋','lí hó'],['多謝','華語：謝謝','🙏','to-siā'],['歹勢','華語：不好意思','🙇','pháinn-sè'],['再會','華語：再見','👋','tsài-huē'],['食飽未','華語：吃飽了嗎（打招呼）','🍚','tsia̍h-pá-buē'],['免客氣','華語：不客氣','😊','bián kheh-khì']]},
+  {t:'家人',c:[['阿爸','華語：爸爸','👨','a-pah'],['阿母','華語：媽媽','👩','a-bú'],['阿公','華語：爺爺、外公','👴','a-kong'],['阿媽','華語：奶奶、外婆','👵','a-má'],['阿兄','華語：哥哥','👦','a-hiann'],['小妹','華語：妹妹','👧','sió-muē']]},
+  {t:'數字',c:[['一','華語：一（數數時）','1️⃣','tsi̍t'],['兩','華語：二（兩個）','2️⃣','nn̄g'],['三','華語：三','3️⃣','sann'],['四','華語：四','4️⃣','sì'],['五','華語：五','5️⃣','gōo'],['十','華語：十','🔟','tsa̍p']]},
+  {t:'身體',c:[['頭殼','華語：頭','🙂','thâu-khak'],['目睭','華語：眼睛','👀','ba̍k-tsiu'],['鼻仔','華語：鼻子','👃','phīnn-á'],['喙','華語：嘴巴','👄','tshuì'],['跤','華語：腳','🦶','kha'],['手','華語：手','✋','tshiú']]},
+  {t:'動物',c:[['狗仔','華語：小狗','🐶','káu-á'],['貓仔','華語：小貓','🐱','niau-á'],['雞仔','華語：雞','🐔','ke-á'],['牛','華語：牛','🐮','gû'],['魚仔','華語：魚','🐟','hî-á'],['鳥仔','華語：小鳥','🐦','tsiáu-á']]},
+  {t:'食物',c:[['飯','華語：飯','🍚','pn̄g'],['菜','華語：菜','🥬','tshài'],['果子','華語：水果','🍎','kué-tsí'],['牛奶','華語：牛奶','🥛','gû-ling'],['糜','華語：稀飯','🥣','muê'],['點心','華語：點心','🍰','tiám-sim']]}
+ ]}
+]},
+{id:'en',name:'國小英語',ic:'🔤',hint:'3–6 年級',mode:'t2d',levels:[
+ {g:'基本單字',units:[
+  {t:'Colors 顏色',c:[['red','紅色','🔴'],['blue','藍色','🔵'],['green','綠色','🟢'],['yellow','黃色','🟡'],['black','黑色','⚫'],['white','白色','⚪'],['pink','粉紅色','🩷'],['orange','橘色','🟠']]},
+  {t:'Numbers 數字',c:[['one','一','1️⃣'],['two','二','2️⃣'],['three','三','3️⃣'],['four','四','4️⃣'],['five','五','5️⃣'],['six','六','6️⃣'],['seven','七','7️⃣'],['eight','八','8️⃣'],['nine','九','9️⃣'],['ten','十','🔟']]},
+  {t:'Animals 動物',c:[['dog','狗','🐶'],['cat','貓','🐱'],['bird','鳥','🐦'],['fish','魚','🐟'],['pig','豬','🐷'],['rabbit','兔子','🐰'],['tiger','老虎','🐯'],['elephant','大象','🐘']]},
+  {t:'Family 家人',c:[['father','爸爸','👨'],['mother','媽媽','👩'],['brother','哥哥、弟弟','👦'],['sister','姊姊、妹妹','👧'],['grandfather','爺爺、外公','👴'],['grandmother','奶奶、外婆','👵'],['baby','嬰兒','👶']]},
+  {t:'Food 食物',c:[['apple','蘋果','🍎'],['banana','香蕉','🍌'],['egg','蛋','🥚'],['milk','牛奶','🥛'],['rice','米飯','🍚'],['bread','麵包','🍞'],['water','水','💧'],['cake','蛋糕','🍰']]},
+  {t:'School 學校',c:[['book','書','📖'],['pen','筆','🖊️'],['pencil','鉛筆','✏️'],['eraser','橡皮擦','🧽'],['bag','書包','🎒'],['desk','書桌','🪑'],['teacher','老師','🧑‍🏫'],['student','學生','🧒']]},
+  {t:'Body 身體',c:[['head','頭','🙂'],['eye','眼睛','👁️'],['ear','耳朵','👂'],['nose','鼻子','👃'],['mouth','嘴巴','👄'],['hand','手','✋'],['foot','腳','🦶']]},
+  {t:'Weather 天氣',c:[['sunny','晴朗的','☀️'],['rainy','下雨的','🌧️'],['cloudy','多雲的','☁️'],['windy','有風的','🌬️'],['hot','熱的','🥵'],['cold','冷的','🥶']]}
+ ]}
+]},
+{id:'pe',name:'健康',ic:'🍎',hint:'健康與體育・1–6 年級',mode:'d2t',levels:[
+ {g:'低年級',units:[
+  {t:'我會照顧自己',c:[['洗手五步驟','濕、搓、沖、捧、擦','🧼'],['刷牙','每天早晚和飯後清潔牙齒','🪥'],['睡眠充足','每天早點睡，讓身體休息長大','😴'],['打噴嚏','要用手帕或手肘遮住口鼻','🤧'],['剪指甲','保持手指乾淨，避免細菌藏在指甲縫','💅'],['喝白開水','口渴時最好的飲料','💧']]},
+  {t:'交通安全',c:[['斑馬線','行人過馬路要走的白色線條區','🚸'],['紅燈','要停下來等待','🔴'],['綠燈','左右看清楚後才可以通行','🟢'],['人行道','行人走路的地方','🚶'],['安全帶','坐車時要繫好，保護身體','🚗'],['停看聽','過馬路前要先停下、看左右、聽聲音','👀']]}
+ ]},
+ {g:'中年級',units:[
+  {t:'均衡飲食',c:[['六大類食物','全穀雜糧、豆魚蛋肉、乳品、蔬菜、水果、油脂與堅果種子','🍱'],['全穀雜糧類','米飯、麵、地瓜等，提供活動需要的熱量','🍚'],['豆魚蛋肉類','豆腐、魚、蛋、肉等，幫助身體長肌肉','🥚'],['蔬菜類','顏色多樣的菜，有很多維生素和纖維','🥦'],['乳品類','牛奶、優酪乳等，幫助骨骼和牙齒','🥛'],['含糖飲料','喝太多容易蛀牙和變胖，要少喝','🧋']]},
+  {t:'口腔保健',c:[['蛀牙','細菌讓牙齒被侵蝕出洞','🦷'],['牙線','清潔牙縫裡食物殘渣的工具','🧵'],['含氟牙膏','可以幫助牙齒更堅固、預防蛀牙','🪥'],['窩溝封填','在臼齒溝縫塗一層保護，預防蛀牙','🛡️'],['定期檢查','每半年給牙醫檢查一次','👩‍⚕️'],['六歲臼齒','大約六歲長出的第一顆恆齒臼齒，要好好保護','🦷']]}
+ ]},
+ {g:'高年級',units:[
+  {t:'青春期',c:[['青春期','從兒童變成大人的成長階段','🌱'],['第二性徵','青春期身體出現的變化，例如變聲、胸部發育','📈'],['生長陡增','青春期身高體重突然長很快','📏'],['個人衛生','青春期汗腺變發達，要常洗澡換衣服','🚿'],['情緒變化','青春期容易煩躁，可以找信任的人聊聊','💭'],['身體自主權','自己的身體自己作主，別人不能隨便碰','🙅']]},
+  {t:'急救與安全',c:[['119','發生火災或需要救護車時撥打的電話','🚑'],['110','需要報警時撥打的電話','🚓'],['沖脫泡蓋送','燙傷時的處理步驟','🔥'],['流鼻血','頭稍微向前傾，捏住鼻翼約 10 分鐘','🩸'],['AED','自動體外心臟電擊去顫器，照語音指示使用','💓'],['防溺水','游泳要有大人陪，不到沒有救生員的地方玩水','🏊']]}
+ ]}
+]}
+];
+
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store={get(k,d){try{const v=localStorage.getItem('xk.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('xk.'+k,JSON.stringify(v))}catch(e){}}};
+const canSpeak='speechSynthesis' in window;
+function say(t,lang){if(!canSpeak||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=lang==='en-US'?.8:.85;const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang.toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const speakCard=(s,c)=>{if(s.id==='en')say(c[0],'en-US');else if(s.id==='tw')say(c[1].replace('華語：',''),'zh-TW');else say(c[0]+'，'+c[1],'zh-TW')};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const subOf=id=>S.find(s=>s.id===id)||S[0];
+const starsOf=k=>{const b=store.get('best.'+k,null);return b==null?'':'★'.repeat(b)+'☆'.repeat(3-b)};
+let sid=store.get('sub','sci'),lv=store.get('lv.'+sid,0),cur=null,tab='r';
+
+function renderHome(){
+ cur=null;const s=subOf(sid);if(!s.levels[lv])lv=0;const L=s.levels[lv];
+ app.innerHTML=`<div class="subs" id="subs">${S.map(x=>`<button class="sub" aria-pressed="${x.id===sid}" data-s="${x.id}"><span class="ic">${x.ic}</span><b>${esc(x.name)}</b><small>${esc(x.hint)}</small></button>`).join('')}</div>
+ ${s.levels.length>1?`<div class="pick"><span>年級</span><div class="seg" id="lvs">${s.levels.map((l,i)=>`<button aria-pressed="${i===lv}" data-l="${i}">${esc(l.g)}</button>`).join('')}</div></div>`:''}
+ <div class="lessons" id="ls">${L.units.map((u,i)=>`<button class="les" data-i="${i}"><small>${esc(s.name)}・${esc(L.g)}</small><b>${esc(u.t)}</b><span class="pv">${u.c.map(c=>c[2]||'').join(' ')}</span><span class="stars">${starsOf(s.id+lv+'-'+i)}</span></button>`).join('')}</div>
+ <p class="note">每個單元有三種玩法：「讀」看重點卡、「練」翻卡自己考自己、「玩」小測驗集星星。星星會記在這台裝置上。</p>`;
+ app.querySelector('#subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sid=b.dataset.s;store.set('sub',sid);lv=store.get('lv.'+sid,0);renderHome()};
+ const lvs=app.querySelector('#lvs');if(lvs)lvs.onclick=e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.l;store.set('lv.'+sid,lv);renderHome()};
+ app.querySelector('#ls').onclick=e=>{const b=e.target.closest('.les');if(!b)return;location.hash='#'+sid+'-'+lv+'-'+b.dataset.i};
+}
+
+function renderUnit(){
+ const s=subOf(cur.s),L=s.levels[cur.l],u=L.units[cur.u],key=s.id+cur.l+'-'+cur.u;
+ const T=[['r','讀'],['f','練'],['q','玩']];
+ app.innerHTML=`<div class="top"><button class="back" id="back">← ${esc(s.name)}目錄</button><span class="sm" style="margin:0">${esc(s.name)}・${esc(L.g)}</span></div>
+ <h2>${esc(u.t)}</h2><p class="sm">${u.c.length} 張卡${store.get('best.'+key,null)!=null?`・<span class="stars">${starsOf(key)}</span>`:''}</p>
+ <div class="tabs" role="tablist">${T.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${n}</button>`).join('')}</div><div id="body"></div>`;
+ app.querySelector('#back').onclick=()=>{history.pushState(null,'',location.pathname+location.search);sid=s.id;lv=cur.l;renderHome()};
+ app.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;renderUnit()};
+ const body=app.querySelector('#body');
+ if(tab==='r'){
+  body.innerHTML=`<div class="cards" id="cs">${u.c.map((c,i)=>`<button class="card" data-i="${i}"><span class="em">${c[2]||''}</span><b>${esc(c[0])}</b>${c[3]?`<span class="z">${esc(c[3])}</span>`:''}<p>${esc(c[1])}</p></button>`).join('')}</div><p class="note">點卡片可以聽${s.id==='tw'?'華語意思（瀏覽器沒有台語發音，台語請照拼音或請大人念）':''}${canSpeak?'':'（這個瀏覽器不支援朗讀）'}。</p>`;
+  body.querySelector('#cs').onclick=e=>{const b=e.target.closest('.card');if(b)speakCard(s,u.c[+b.dataset.i])};
+ }else if(tab==='f')flip(s,u,body);
+ else quiz(s,L,u,key,body);
+}
+
+function flip(s,u,body){
+ let deck=shuffle(u.c),i=0,open=false,known=0;
+ const draw=()=>{
+  if(i>=deck.length){body.innerHTML=`<div class="flip"><p class="big">翻完了！會了 ${known} / ${deck.length} 張</p><div class="btns"><button class="btn" id="again">再練一次</button></div></div>`;body.querySelector('#again').onclick=()=>flip(s,u,body);return}
+  const c=deck[i],front=s.mode==='t2d'?c[0]:c[0];
+  body.innerHTML=`<div class="flip"><p class="sm">${i+1} / ${deck.length}</p>
+  <button class="fc" id="fc">${open?`<span class="em">${c[2]||''}</span><b>${esc(c[0])}</b>${c[3]?`<span class="z">${esc(c[3])}</span>`:''}<p>${esc(c[1])}</p>`:`<b>${esc(front)}</b>${c[3]?`<span class="z">${esc(c[3])}</span>`:''}<span class="hint">先想想看是什麼意思，再點一下翻面</span>`}</button>
+  ${open?`<div class="btns"><button class="btn alt" id="no">再看一次</button><button class="btn ok" id="yes">我會了</button></div>`:''}</div>`;
+  body.querySelector('#fc').onclick=()=>{open=!open;if(open)speakCard(s,c);draw()};
+  if(open){body.querySelector('#yes').onclick=()=>{known++;i++;open=false;draw()};
+   body.querySelector('#no').onclick=()=>{deck.push(c);i++;open=false;draw()}}
+ };draw();
+}
+
+function quiz(s,L,u,key,body){
+ const pool=L.units.flatMap(x=>x.c);
+ const qs=shuffle(u.c).map(c=>{const others=shuffle(pool.filter(o=>o[0]!==c[0]&&o[1]!==c[1])).slice(0,3);
+  const ans=s.mode==='t2d'?c[1]:c[0];const opts=shuffle([ans,...others.map(o=>s.mode==='t2d'?o[1]:o[0])]);
+  let prompt=s.mode==='t2d'?c[0]:c[1];if(s.mode==='d2t'&&s.id!=='tw')prompt=prompt.split(c[0]).join('＿＿');
+  return{c,ans,opts,prompt}});
+ let i=0,ok=0,res=[];
+ const draw=()=>{
+  const prog=`<div class="qprog">${qs.map((_,k)=>`<i class="${k<i?(res[k]?'ok':'no'):k===i?'now':''}"></i>`).join('')}</div>`;
+  if(i>=qs.length){const st=ok>=qs.length?3:ok>=qs.length*.7?2:ok>=qs.length*.4?1:0;if(st>store.get('best.'+key,-1))store.set('best.'+key,st);
+   body.innerHTML=`<div class="flip">${prog}<p class="big">答對 ${ok} / ${qs.length} 題</p><p class="stars" style="font-size:44px">${'★'.repeat(st)}${'☆'.repeat(3-st)}</p><div class="btns"><button class="btn" id="again">再玩一次</button></div></div>`;
+   body.querySelector('#again').onclick=()=>quiz(s,L,u,key,body);return}
+  const q=qs[i];
+  const ask=s.mode==='t2d'?'這個單字是什麼意思？':s.id==='tw'?'台語要怎麼講？':'這是在說什麼？';
+  body.innerHTML=`<div class="flip">${prog}<p class="sm">${ask}</p><div class="qq"><span class="em">${q.c[2]||''}</span>${esc(q.prompt)}</div>
+  <div class="opts">${q.opts.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div></div>`;
+  if(s.id==='en')say(q.c[0],'en-US');
+  const ob=body.querySelector('.opts');let done=false;
+  ob.onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const good=q.opts[+b.dataset.k]===q.ans;b.classList.add(good?'ok':'no');
+   if(!good)ob.children[q.opts.indexOf(q.ans)].classList.add('ok');res[i]=good;if(good)ok++;
+   setTimeout(()=>{i++;draw()},good?900:1800)};
+ };draw();
+}
+
+function route(){const m=location.hash.match(/^#(\w+)-(\d+)-(\d+)$/);
+ if(m){const s=S.find(x=>x.id===m[1]);if(s&&s.levels[+m[2]]&&s.levels[+m[2]].units[+m[3]]){const same=cur&&cur.s===m[1]&&cur.l===+m[2]&&cur.u===+m[3];cur={s:m[1],l:+m[2],u:+m[3]};if(!same)tab='r';renderUnit();window.scrollTo(0,0);return}}
+ renderHome()}
+addEventListener('hashchange',route);addEventListener('popstate',route);
+if(canSpeak)try{speechSynthesis.getVoices()}catch(e){}
+route();
+}
+</script>
+</body></html>
