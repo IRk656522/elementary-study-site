@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加減乘除練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#2b2350);--card:light-dark(#fffaf0,#3b3170);--ink:light-dark(#3a2a10,#fff6e0);--soft:light-dark(#8a6a2a,#c9bff5);--sky:light-dark(#5ec2ff,#5ec2ff);--pink:#ff6f91;--ok:#2fbf71;--bad:#ff5a5a;--line:light-dark(#f0c63a,#51449a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.num{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-weight:800}
+header{max-width:900px;margin:auto;padding:18px 16px 6px;display:flex;align-items:center;gap:14px}
+header h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:2px 0 0;color:var(--soft);font-size:15px}
+#cat{width:86px;height:86px;flex:none;transition:transform .3s}
+#cat.happy{transform:translateY(-8px) rotate(-6deg)}#cat.sad{transform:rotate(6deg)}
+main{max-width:900px;margin:auto;padding:0 16px 40px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+nav a{display:block;text-align:center;padding:12px 6px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;border:3px solid transparent;box-shadow:0 4px 0 var(--line)}
+nav a small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+nav a.on{border-color:var(--pink);transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.tables{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.tables span{font-size:15px;color:var(--soft);margin-right:4px}
+.chip{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);background:transparent;color:var(--ink);font:800 20px "Baloo 2",sans-serif;cursor:pointer}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip.all{width:auto;border-radius:22px;padding:0 14px;font:800 15px "Noto Sans TC",sans-serif}
+.stage{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 6px 0 var(--line);min-height:380px}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--soft)}
+.bar b{color:var(--ink)}
+.q{text-align:center;font-size:clamp(56px,15vw,104px);line-height:1.1;margin:18px 0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px;margin:auto}
+button.big{font:800 34px "Baloo 2",sans-serif;padding:10px;border-radius:22px;border:0;background:var(--sky);color:#fff;cursor:pointer;box-shadow:0 5px 0 #2f8fd0;min-height:64px}
+button.big:active{transform:translateY(3px);box-shadow:0 2px 0 #2f8fd0}
+button.big.ok{background:var(--ok);box-shadow:0 5px 0 #1d8a50}button.big.bad{background:var(--bad);box-shadow:0 5px 0 #c03b3b}
+.go{display:block;margin:20px auto 0;font:800 22px "Noto Sans TC",sans-serif;padding:14px 34px;border:0;border-radius:30px;background:var(--pink);color:#fff;cursor:pointer;box-shadow:0 5px 0 #c94a6c;min-height:56px}
+.timer{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:10px}.timer i{display:block;height:100%;background:var(--pink);transition:width .25s linear}
+.center{text-align:center}.center h2{font-size:32px;margin:10px 0}
+.stars{font-size:40px;letter-spacing:6px;color:#ffb800}
+.cards{display:grid;max-width:560px;margin-inline:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.c{aspect-ratio:4/3;border-radius:18px;border:0;cursor:pointer;font:800 clamp(18px,4.5vw,30px) "Baloo 2",sans-serif;background:var(--pink);color:transparent;box-shadow:0 4px 0 #c94a6c;position:relative}
+.c::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.3em}
+.c.open,.c.done{background:#fff;color:#3a2a10;box-shadow:0 4px 0 var(--line)}.c.open::after,.c.done::after{content:none}
+.c.done{background:#c9f5dc;opacity:.75;cursor:default}
+.c.ans{color:#d0406a}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:12px}
+.grid div{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font:800 clamp(13px,3.4vw,22px) "Baloo 2",sans-serif;background:light-dark(#fff3c4,#463a86)}
+.grid .h{background:var(--sky);color:#fff}
+.grid .x{background:var(--pink);color:#fff}
+.grid .blank{background:#fff;border:3px dashed var(--pink);color:#d0406a;cursor:pointer}
+.grid .sel{outline:4px solid var(--sky);background:#e8f6ff}
+.grid .good{background:#c9f5dc;color:#1d8a50}
+.grid .row{box-shadow:inset 0 0 0 2px var(--sky)}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px;max-width:520px;margin-inline:auto}
+.pad button{font:800 24px "Baloo 2",sans-serif;min-height:48px;border-radius:14px;border:0;background:var(--sky);color:#fff;cursor:pointer}
+.pad .wide{grid-column:span 2;background:var(--pink)}
+.hint{color:var(--soft);font-size:15px;text-align:center;margin:8px 0 0}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lv{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.lv button{min-height:44px;padding:0 14px;border-radius:22px;border:3px solid var(--line);background:transparent;color:var(--ink);font:800 16px "Noto Sans TC",sans-serif;cursor:pointer}
+.lv button.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.vm{--cw:46px;display:grid;gap:4px;width:max-content;margin:16px auto 0;font:800 30px "Baloo 2",sans-serif}
+.vm div{width:var(--cw);height:52px;display:grid;place-items:center;border-radius:10px}
+.vm .in{background:#fff;border:3px dashed var(--pink);color:#d0406a;cursor:pointer}
+.vm .in.sel{outline:4px solid var(--sky);border-style:solid}
+.vm .in.good{background:#c9f5dc;color:#1d8a50;border:0}
+.vm .rule{height:4px;grid-column:1/-1;width:auto;display:block;position:relative}.vm .rule i{position:absolute;top:0;border-top:4px solid var(--ink);left:calc(var(--s)*(var(--cw) + 4px));width:calc(var(--n)*(var(--cw) + 4px) - 4px)}
+@media(max-width:520px){.vm{--cw:38px;font-size:24px}.vm div{width:var(--cw);height:44px}}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.areas a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:26px;background:rgba(255,255,255,.35);color:var(--ink);text-decoration:none;font-weight:800;font-size:17px}
+.areas a b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card);font:800 22px "Baloo 2",sans-serif}
+.areas a.on{background:var(--ink);color:var(--bg)}.areas a.on b{background:var(--pink);color:#fff}
+@media(max-width:480px){.areas a{flex-direction:column;gap:0;font-size:14px;padding:6px 0;border-radius:18px}}
+.vm .top{border-top:4px solid var(--ink);border-radius:0}.vm .br{font-size:1.5em;font-weight:500}
+@keyframes pop{50%{transform:scale(1.15)}}.pop{animation:pop .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.shake{animation:shake .3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:620px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}nav a small{display:none}.stage{padding:14px}}
+</style></head><body>
+<header>
+<svg id="cat" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M18 40 L22 10 L42 28 Z M82 40 L78 10 L58 28 Z" fill="#ff9f43"/><path d="M24 34 L25 18 L36 28 Z M76 34 L75 18 L64 28 Z" fill="#ffd0a8"/>
+<ellipse cx="50" cy="56" rx="38" ry="34" fill="#ff9f43"/><ellipse cx="50" cy="66" rx="22" ry="18" fill="#fff1e0"/>
+<path d="M30 30 q4 6 0 12 M50 24 v12 M70 30 q-4 6 0 12" stroke="#e07b1f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g id="eyes"><circle cx="36" cy="54" r="6" fill="#3a2a10"/><circle cx="64" cy="54" r="6" fill="#3a2a10"/><circle cx="38" cy="52" r="2" fill="#fff"/><circle cx="66" cy="52" r="2" fill="#fff"/></g>
+<path id="mouth" d="M44 66 q6 6 12 0" stroke="#3a2a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="26" cy="64" r="5" fill="#ff7b9c" opacity=".6"/><circle cx="74" cy="64" r="5" fill="#ff7b9c" opacity=".6"/>
+<text x="50" y="96" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="#3a2a10">9×9</text>
+</svg>
+<div><h1>加減乘除練習</h1><p>和九九貓一起練數學！先選一區吧</p></div>
+<a href="../" style="margin-left:auto;align-self:flex-start;color:inherit;font-weight:800;font-size:15px;white-space:nowrap">← 回教學小書</a>
+</header>
+<main>
+<div class="areas" id="areas">
+<a href="#add" data-a="add"><b>＋</b>加法區</a><a href="#sub" data-a="sub"><b>−</b>減法區</a><a href="#quiz" data-a="mul"><b>×</b>乘法區</a><a href="#div" data-a="div"><b>÷</b>除法區</a>
+</div>
+<nav id="nav">
+<a href="#quiz" data-m="quiz">快問快答<small>可選不計時</small></a>
+<a href="#match" data-m="match">翻牌配對<small>找到算式的答案</small></a>
+<a href="#grid" data-m="grid">乘法表填空<small>把表格補完整</small></a>
+<a href="#long" data-m="long">直式乘法<small>多位數填充</small></a>
+</nav>
+<div class="tables" id="tables"><span>練習哪幾排：</span></div>
+<section class="stage" id="stage"></section>
+<p class="note">最高分只存在這台裝置的瀏覽器裡。</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s), stage=$('#stage'), cat=$('#cat');
+let store={};try{store=JSON.parse(localStorage.getItem('mul99')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('mul99',JSON.stringify(store))}catch(e){}};
+let sel=store.sel2||[2,3,4,5];
+const rnd=n=>Math.floor(Math.random()*n), shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let ac;const beep=(f,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const yay=()=>{beep(660);setTimeout(()=>beep(880),90);mood('happy')}, boo=()=>{beep(200,.2);mood('sad')};
+function mood(m){cat.classList.remove('happy','sad');void cat.offsetWidth;cat.classList.add(m);$('#mouth').setAttribute('d',m=='sad'?'M44 70 q6 -6 12 0':'M42 64 q8 10 16 0');clearTimeout(mood.t);mood.t=setTimeout(()=>{cat.classList.remove(m);$('#mouth').setAttribute('d','M44 66 q6 6 12 0')},700)}
+const pair=()=>[sel[rnd(sel.length)],1+rnd(9)];
+// table picker
+function drawChips(){$('#tables').innerHTML='<span>練習哪幾排：</span>'+[1,2,3,4,5,6,7,8,9].map(n=>`<button class="chip ${sel.includes(n)?'on':''}" data-n="${n}" aria-pressed="${sel.includes(n)}">${n}</button>`).join('')+'<button class="chip all" data-n="all">全部</button>'}
+$('#tables').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;let n=b.dataset.n;
+ if(n=='all')sel=[1,2,3,4,5,6,7,8,9];else{n=+n;sel=sel.includes(+n)?sel.filter(x=>x!=+n):[...sel,+n].sort();if(!sel.length)sel=[+n]}
+ store.sel2=sel;save();drawChips();start()});
+// ===== 1. quiz =====
+let Q={};
+function quizIntro(){const best=store.quiz||0;stage.innerHTML=`<div class="center"><h2>快問快答</h2><p>選出正確答案，連續答對有連擊加分。</p><p>最高分：<b class="num">${best}</b></p><button class="go" id="go">90 秒挑戰</button><button class="go" id="slow" style="background:var(--sky);box-shadow:0 5px 0 #2f8fd0">慢慢練（不計時，10 題）</button></div>`;$('#go').onclick=()=>quizStart(0);$('#slow').onclick=()=>quizStart(1)}
+function quizStart(slow){clearInterval(Q.iv);Q={slow,n:0,score:0,combo:0,right:0,wrong:0,end:slow?Infinity:Date.now()+90000,miss:[]};quizNext();if(!slow)Q.iv=setInterval(quizTick,250)}
+function quizTick(){if(Q.slow)return;const left=Math.max(0,Q.end-Date.now());const t=$('#tleft');if(!t){clearInterval(Q.iv);return}t.textContent=Math.ceil(left/1000);$('#tbar').style.width=left/900+'%';if(!left){clearInterval(Q.iv);quizDone()}}
+function quizNext(){const[a,b]=pair(),ans=a*b;const o=new Set([ans]);
+ const near=[ans+a,ans-a,ans+b,ans-b,ans+10,ans+5].filter(x=>x>0&&x!=ans);
+ while(o.size<3)o.add(near.length?near.splice(rnd(near.length),1)[0]:1+rnd(81));
+ Q.cur={a,b,ans};Q.n++;
+ stage.innerHTML=`<div class="bar"><span>分數 <b class="num" id="sc">${Q.score}</b></span><span>連擊 <b class="num">${Q.combo}</b></span>${Q.slow?`<span>第 <b class="num">${Q.n}</b> / 10 題</span></div>`:`<span>剩 <b class="num" id="tleft">90</b> 秒</span></div><div class="timer"><i id="tbar"></i></div>`}
+ <div class="q num">${a} × ${b} = ?</div><div class="opts">${shuf([...o]).map(v=>`<button class="big" data-v="${v}">${v}</button>`).join('')}</div>`;
+ quizTick();
+ stage.querySelectorAll('.big').forEach(b=>b.onclick=()=>quizPick(b))}
+function quizPick(btn){if(Q.lock)return;const v=+btn.dataset.v,{a,b,ans}=Q.cur;Q.lock=1;
+ if(v==ans){Q.combo++;Q.right++;Q.score+=10+Math.min(Q.combo-1,5)*2;btn.classList.add('ok','pop');yay();setTimeout(()=>{Q.lock=0;quizAfter()},350)}
+ else{Q.combo=0;Q.wrong++;Q.miss.push(`${a}×${b}=${ans}`);btn.classList.add('bad','shake');boo();stage.querySelector(`[data-v="${ans}"]`).classList.add('ok');stage.querySelector('.q').textContent=`${a} × ${b} = ${ans}`;setTimeout(()=>{Q.lock=0;quizAfter()},1500)}}
+function quizAfter(){if(Q.slow&&Q.n>=10)return quizDone();if(Date.now()<Q.end)quizNext()}
+function quizDone(){const best=store.quiz||0,nb=Q.score>best;if(nb){store.quiz=Q.score;save()}
+ const acc=Q.right+Q.wrong?Q.right/(Q.right+Q.wrong):0,st=Q.slow?(Q.right>=8?3:Q.right>=5?2:Q.right?1:0):(Q.right>=10&&acc>=.8?3:Q.right>=5?2:Q.right?1:0);
+ stage.innerHTML=`<div class="center"><h2>${Q.slow?'練習完成！':'時間到！'}</h2><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p>答對 <b class="num">${Q.right}</b> 題・答錯 <b class="num">${Q.wrong}</b> 題・分數 <b class="num">${Q.score}</b>${nb?'　🎉 新紀錄！':''}</p>${Q.miss.length?`<p>再記一次：<b class="num">${[...new Set(Q.miss)].join('、')}</b></p>`:''}<button class="go" id="go">再玩一次</button></div>`;
+ $('#go').onclick=quizIntro;if(st)yay()}
+// ===== 2. match =====
+let M={};
+function matchStart(){const used=new Set(),ps=[];let guard=0;
+ while(ps.length<4&&guard++<500){const[a,b]=pair();if(used.has(a*b))continue;used.add(a*b);ps.push([a,b])}
+ const cards=shuf(ps.flatMap(([a,b],i)=>[{id:i,t:`${a}×${b}`},{id:i,t:a*b,ans:1}]));
+ M={cards,open:[],done:0,tries:0,t0:Date.now()};
+ stage.innerHTML=`<div class="bar"><span>翻了 <b class="num" id="tr">0</b> 次</span><span>配對 <b class="num" id="dn">0</b> / ${ps.length}</span></div>
+ <div class="cards">${cards.map((c,i)=>`<button class="c ${c.ans?'ans':''}" data-i="${i}" aria-label="翻牌">${c.t}</button>`).join('')}</div><p class="hint">把「算式」和它的「答案」配成一對</p>`;
+ stage.querySelectorAll('.c').forEach(b=>b.onclick=()=>matchFlip(b))}
+function matchFlip(b){if(M.lock||b.classList.contains('open')||b.classList.contains('done'))return;b.classList.add('open');beep(520,.06);M.open.push(b);
+ if(M.open.length<2)return;M.tries++;$('#tr').textContent=M.tries;const[x,y]=M.open,cx=M.cards[x.dataset.i],cy=M.cards[y.dataset.i];
+ if(cx.id==cy.id&&cx.ans!=cy.ans){x.classList.replace('open','done');y.classList.replace('open','done');x.classList.add('pop');y.classList.add('pop');M.open=[];M.done++;$('#dn').textContent=M.done;yay();
+  if(M.done==M.cards.length/2)setTimeout(matchDone,500)}
+ else{M.lock=1;boo();setTimeout(()=>{x.classList.remove('open');y.classList.remove('open');M.open=[];M.lock=0},1500)}}
+function matchDone(){const s=Math.round((Date.now()-M.t0)/1000),best=store.match,nb=!best||M.tries<best;if(nb){store.match=M.tries;save()}
+ const st=M.tries<=7?3:M.tries<=11?2:1;
+ stage.innerHTML=`<div class="center"><h2>全部配對成功！</h2><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p>翻了 <b class="num">${M.tries}</b> 次・花了 <b class="num">${s}</b> 秒${nb?'　🎉 新紀錄！':`（最少紀錄 ${best} 次）`}</p><button class="go" id="go">再玩一次</button></div>`;$('#go').onclick=matchStart;yay()}
+// ===== 3. grid =====
+let G={};
+function gridStart(){const pool=[];sel.forEach(a=>{for(let b=1;b<=9;b++)pool.push(a+'-'+b)});
+ const blanks=new Set(shuf(pool).slice(0,Math.min(6,pool.length)));G={blanks,val:{},cur:null,good:0,wrong:0,total:blanks.size};
+ let h='<div class="x">×</div>';for(let b=1;b<=9;b++)h+=`<div class="h">${b}</div>`;
+ for(let a=1;a<=9;a++){h+=`<div class="h">${a}</div>`;for(let b=1;b<=9;b++){const k=a+'-'+b;h+=blanks.has(k)?`<div class="blank" data-k="${k}" role="button" tabindex="0" aria-label="${a}乘${b}"></div>`:`<div data-r="${a}">${a*b}</div>`}}
+ stage.innerHTML=`<div class="bar"><span>填好 <b class="num" id="gd">0</b> / ${G.total}</span><span>錯 <b class="num" id="gw">0</b> 次</span></div><div class="grid" id="g">${h}</div>
+ <p class="hint" id="gh">點一個空格，再按下面的數字</p><div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-d="${n}">${n}</button>`).join('')}<button class="wide" data-d="ok">確定</button></div>`;
+ $('#g').onclick=e=>{const c=e.target.closest('.blank');if(c)gridPick(c)};
+ $('#g').onkeydown=e=>{if(e.key=='Enter'){const c=e.target.closest('.blank');if(c)gridPick(c)}};
+ stage.querySelector('.pad').onclick=e=>{const d=e.target.dataset.d;if(d!=null)gridKey(d)};
+ gridPick(stage.querySelector('.blank'))}
+function gridPick(c){if(!c)return;stage.querySelectorAll('.sel,.row').forEach(x=>x.classList.remove('sel','row'));G.cur=c;c.classList.add('sel');const[a,b]=c.dataset.k.split('-');stage.querySelectorAll(`[data-r="${a}"]`).forEach(x=>x.classList.add('row'));G.buf='';G.miss=0;c.textContent='';$('#gh').textContent=b>1?`${a} × ${b} = ?（提示：${a} × ${b-1} = ${a*(b-1)}，再加 ${a}）`:`${a} × 1 = ?（任何數乘 1 都不變）`}
+function gridKey(d){const c=G.cur;if(!c)return;if(d!='ok'){if((G.buf||'').length<2){G.buf=(G.buf||'')+d;c.textContent=G.buf;beep(500,.04)}return}
+ if(!G.buf)return;const[a,b]=c.dataset.k.split('-').map(Number);
+ if(+G.buf==a*b){c.className='good pop';c.removeAttribute('role');c.removeAttribute('tabindex');c.dataset.r=a;delete c.dataset.k;G.good++;$('#gd').textContent=G.good;yay();
+  stage.querySelectorAll('.row').forEach(x=>x.classList.remove('row'));const nx=stage.querySelector('.blank');if(nx)gridPick(nx);else setTimeout(gridDone,400)}
+ else{G.wrong++;$('#gw').textContent=G.wrong;c.classList.add('shake');boo();setTimeout(()=>c.classList.remove('shake'),300);G.buf='';c.textContent='';if(++G.miss>=2)$('#gh').textContent=`答案是 ${a*b}，按 ${a*b} 再按確定`}}
+function gridDone(){const st=G.wrong<=2?3:G.wrong<=5?2:1;stage.innerHTML=`<div class="center"><h2>乘法表完成了！</h2><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p>填了 <b class="num">${G.total}</b> 格・錯了 <b class="num">${G.wrong}</b> 次</p><button class="go" id="go">再來一張</button></div>`;$('#go').onclick=gridStart;yay()}
+// ===== 4. vertical (直式) for + − × ÷ =====
+const OPS={add:{n:'加法',sym:'+',lv:[[2,2],[3,2],[3,3],[4,3],[4,4]],j:'+'},sub:{n:'減法',sym:'−',lv:[[2,2],[3,2],[3,3],[4,3],[4,4]],j:'−'},mul:{n:'乘法',sym:'×',lv:[[2,1],[2,2],[3,1],[3,2],[3,3]],j:'×'},div:{n:'除法',lv:[[2,1],[3,1],[3,2],[4,1],[4,2],[4,3],[4,4]],j:'÷'}};
+const rn=d=>10**(d-1)+rnd(9*10**(d-1));
+function nrow(t,end,cols,o={}){const r=Array(cols).fill(null);t=String(t);for(let i=0;i<t.length;i++){const k=t.length-1-i;r[end-k]={t:t[i],ans:o.ans,h:o.h,ord:(o.ord||0)+k}}return r}
+function buildArith(op,da,db){let a=rn(da),b=0;
+ if(op=='mul')for(let i=0;i<db;i++)b=b*10+1+rnd(9);else b=rn(db);
+ if(op=='sub'&&b>=a){if(da==db){[a,b]=[Math.max(a,b),Math.min(a,b)];if(a==b)a++}}
+ if(op=='sub'&&a>9999)a=9999;
+ const bs=String(b),sym=OPS[op].sym,R=[{t:a,o:0},{t:b,o:0,x:1},{rule:1}];
+ if(op=='add')R.push({t:a+b,o:0,ans:1,h:'從個位開始加，滿 10 要進 1 到左邊'});
+ if(op=='sub')R.push({t:a-b,o:0,ans:1,h:'從個位開始減，不夠減就向左邊借 1 當 10'});
+ if(op=='mul'){if(db>1){for(let i=0;i<db;i++)R.push({t:a*+bs[db-1-i],o:i,ans:1,h:`${a} × ${bs[db-1-i]} = ?（從個位開始，記得進位）`});R.push({rule:1})}
+  R.push({t:a*b,o:0,ans:1,h:db>1?'把上面幾行對齊加起來':'從個位開始乘，記得進位'})}
+ const W=Math.max(...R.filter(r=>r.t!=null).map(r=>String(r.t).length+r.o)),cols=W+1,rows=[];
+ R.forEach((r,i)=>{if(r.rule){rows.push({rule:[0]});return}const row=nrow(r.t,W-r.o,cols,{ans:r.ans,h:r.h,ord:i*100});if(r.x)row[0]={t:sym};rows.push(row)});
+ const v=op=='add'?a+b:op=='sub'?a-b:a*b;return{rows,cols,done:`${a} ${OPS[op].j} ${b} = ${v}`}}
+function buildDiv(n,m){const D=rn(n);let d=rn(m);if(d>D)d=10**(m-1)+rnd(D-10**(m-1)+1);
+ const Ds=String(D),ds=String(d),cols=m+1+n,C=i=>m+1+i,qrow=Array(cols).fill(null),top=Array(cols).fill(null),rows=[];
+ [...ds].forEach((c,i)=>top[i]={t:c});top[m]={t:')',br:1};[...Ds].forEach((c,i)=>top[C(i)]={t:c,top:1});
+ let pos=m-1,val=+Ds.slice(0,m),ord=0,first=true,ph='';if(val<d){pos=m;val=+Ds.slice(0,m+1)}
+ for(;;){const q=Math.floor(val/d);
+  if(!first&&(q>0||pos==n-1)){rows.push(nrow(val,C(pos),cols,{ans:1,ord,h:ph}));ord+=10}
+  qrow[C(pos)]={t:String(q),ans:1,ord:ord++,h:`${val} 裡面有幾個 ${d}？（商寫在 ${Ds[pos]} 的上面）`};
+  if(q==0&&pos<n-1){ph+=`，不夠除商 0，再移下 ${Ds[pos+1]}`;val=val*10+ +Ds[pos+1];pos++;continue}
+  if(q==0)break;
+  const p=q*d,pl=String(p).length;rows.push(nrow(p,C(pos),cols,{ans:1,ord,h:`${q} × ${d} = ?`}));ord+=10;rows.push({rule:[C(pos)-pl+1,C(pos)+1]});
+  const r=val-p;if(pos==n-1){rows.push(nrow(r,C(pos),cols,{ans:1,ord,h:`${val} − ${p} = ?（這就是餘數）`}));break}
+  ph=`${val} − ${p} = ?，再把 ${Ds[pos+1]} 移下來`;val=r*10+ +Ds[pos+1];pos++;first=false}
+ const q=Math.floor(D/d),r=D%d;return{rows:[qrow,top,...rows],cols,done:`${D} ÷ ${d} = ${q}${r?` 餘 ${r}`:'（整除）'}`}}
+let L={},OP='mul';
+function vStart(op){OP=op=op||OP;store.lvs=store.lvs||{mul:store.lv??0};const LV=OPS[op].lv,lv=Math.min(store.lvs[op]??0,LV.length-1),fm=store.lf||'all',[x,y]=LV[lv];
+ const P=op=='div'?buildDiv(x,y):buildArith(op,x,y);let h='',cells=[];
+ P.rows.forEach(row=>{if(row.rule){{const[s0,e0]=row.rule,e1=e0??P.cols;h+=`<div class="rule"><i style="--s:${s0};--n:${e1-s0}"></i></div>`};return}
+  const ans=row.map((c,i)=>c&&c.ans?i:-1).filter(i=>i>=0);let bl=new Set(ans);
+  if(fm=='blank'&&ans.length)bl=new Set(shuf([...ans]).slice(0,Math.max(1,Math.round(ans.length*.4))));
+  row.forEach((c,i)=>{if(!c){h+='<div></div>';return}
+   if(bl.has(i)){const id='v'+cells.length;cells.push({id,d:c.t,h:c.h,ord:c.ord});h+=`<div class="in" id="${id}" role="button" tabindex="0" aria-label="填數字"></div>`}
+   else h+=`<div class="${c.top?'top':''}${c.br?'br':''}">${c.t}</div>`})});
+ cells.sort((p,q)=>p.ord-q.ord);L={cells,i:0,wrong:0,miss:0,done:P.done};
+ stage.innerHTML=`<h2 class="center" style="margin:0 0 10px;font-size:24px">直式${OPS[op].n}</h2><div class="lv" id="lvs">${LV.map(([p,q],i)=>`<button data-l="${i}" class="${i==lv?'on':''}">${p}位${OPS[op].j}${q}位</button>`).join('')}</div>
+ <div class="lv" id="fms"><button data-f="all" class="${fm=='all'?'on':''}">全填</button><button data-f="blank" class="${fm=='blank'?'on':''}">空格填</button></div>
+ <div class="bar"><span>填好 <b class="num" id="ld">0</b> / ${cells.length}</span><span>錯 <b class="num" id="lw">0</b> 次</span></div>
+ <div class="vm" style="grid-template-columns:repeat(${P.cols},var(--cw))">${h}</div>
+ <p class="hint" id="lh"></p><div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-d="${n}">${n}</button>`).join('')}<button class="wide" data-d="new">換一題</button></div>`;
+ $('#lvs').onclick=e=>{const l=e.target.dataset.l;if(l!=null){store.lvs[OP]=+l;save();vStart()}};
+ $('#fms').onclick=e=>{const f=e.target.dataset.f;if(f){store.lf=f;save();vStart()}};
+ stage.querySelector('.vm').onclick=e=>{const c=e.target.closest('.in:not(.good)');if(c)longSel(L.cells.findIndex(x=>x.id==c.id))};
+ stage.querySelector('.pad').onclick=e=>{const d=e.target.dataset.d;if(d=='new')vStart();else if(d!=null)longKey(d)};
+ longSel(0)}
+function longHint(){const c=L.cells[L.i];if(c)$('#lh').textContent=L.miss>=2?`這格是 ${c.d}`:(c.h||'')}
+function longSel(i){if(i<0)return;stage.querySelectorAll('.vm .sel').forEach(x=>x.classList.remove('sel'));L.i=i;L.miss=0;const c=L.cells[i];if(c){$('#'+c.id).classList.add('sel');longHint()}}
+function longKey(d){const c=L.cells[L.i];if(!c)return;const el=$('#'+c.id),ok=x=>$('#'+x.id).classList.contains('good');
+ if(d==c.d){el.textContent=d;el.className='in good pop';yay();const done=L.cells.filter(ok).length;$('#ld').textContent=done;
+  if(done==L.cells.length)return setTimeout(longDone,500);let n=L.cells.findIndex((x,j)=>j>L.i&&!ok(x));if(n<0)n=L.cells.findIndex(x=>!ok(x));longSel(n)}
+ else{L.wrong++;L.miss++;$('#lw').textContent=L.wrong;el.classList.add('shake');boo();setTimeout(()=>el.classList.remove('shake'),300);longHint()}}
+function longDone(){const st=L.wrong<=1?3:L.wrong<=4?2:1;$('#lh').innerHTML=`<span class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><br>答對了！${L.done}`;stage.querySelector('.pad').innerHTML='<button class="wide" data-d="new" style="grid-column:1/-1">下一題</button>';yay()}
+// ===== routing =====
+const modes={quiz:quizIntro,match:matchStart,grid:gridStart,long:()=>vStart('mul'),add:()=>vStart('add'),sub:()=>vStart('sub'),div:()=>vStart('div')};
+function start(){clearInterval(Q.iv);const m=modes[location.hash.slice(1)]?location.hash.slice(1):'quiz',ar=['add','sub','div'].includes(m)?m:'mul';
+ document.querySelectorAll('#areas a').forEach(a=>a.classList.toggle('on',a.dataset.a==ar));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.m==m));
+ $('#nav').style.display=ar=='mul'?'':'none';$('#tables').style.display=ar!='mul'||m=='long'?'none':'';modes[m]()}
+addEventListener('hashchange',start);drawChips();start();
+}
+</script></body></html>
